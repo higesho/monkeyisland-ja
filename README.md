@@ -11,7 +11,7 @@ Steam 版に対応しています。開発元・販売元とは関係ありま�
 | 作品 | 状態 | ダウンロード |
 |---|---|---|
 | [モンキー・アイランドの秘密：スペシャル・エディション](https://higesho.github.io/monkeyisland-ja/mi1/)（The Secret of Monkey Island: Special Edition） | 公開中 | [MonkeyIsland1_JP.zip](https://github.com/higesho/monkeyisland-ja/releases/tag/mi1-v1.0) |
-| モンキー・アイランド2 ルチャックの復讐：スペシャル・エディション（Monkey Island 2 Special Edition: LeChuck’s Revenge） | 予定 | |
+| [モンキー・アイランド2 ルチャックの復讐：スペシャル・エディション](https://higesho.github.io/monkeyisland-ja/mi2/)（Monkey Island 2 Special Edition: LeChuck’s Revenge） | 公開中 | [MonkeyIsland2_JP.zip](https://github.com/higesho/monkeyisland-ja/releases/tag/mi2-v1.0) |
 | カース・オブ・モンキー・アイランド（The Curse of Monkey Island） | 予定 | |
 | エスケープ・フロム・モンキー・アイランド（Escape from Monkey Island） | 予定 | |
 
@@ -21,6 +21,7 @@ Steam 版に対応しています。開発元・販売元とは関係ありま�
 ## ソース
 
 - `src/mi1/`: モンキー・アイランドの秘密：スペシャル・エディション（`XINPUT1_3.dll`）
+- `src/mi2/`: モンキー・アイランド2 ルチャックの復讐：スペシャル・エディション（`XINPUT1_3.dll`）
 
 Visual Studio 2022 の `build.bat` でビルドします。訳文と文字のデータは入っていないので、ビルドしただけの DLL では日本語になりません。
 DLL は、プログラムの中の位置を固定値で持たず、起動時にパターン（`sigs.h`）で探します。

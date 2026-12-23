@@ -1,0 +1,28 @@
+#pragma code_page(65001)
+#include <winver.h>
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004L
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041104B0"
+    BEGIN
+      VALUE "CompanyName", "higesho"
+      VALUE "ProductName", "Monkey Island 2 Special Edition: LeChuck's Revenge 日本語化パッチ（非公式）"
+      VALUE "FileDescription", "Monkey Island 2 Special Edition: LeChuck's Revenge 日本語化パッチ（非公式）"
+      VALUE "FileVersion", "1.0.0.0"
+      VALUE "ProductVersion", "1.0"
+      VALUE "InternalName", "MIJP"
+      VALUE "OriginalFilename", "XINPUT1_3.dll"
+      VALUE "Comments", "https://higesho.github.io/monkeyisland-ja/mi2/"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0411, 1200
+  END
+END

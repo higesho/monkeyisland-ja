@@ -1,4 +1,4 @@
-/* Escape from Monkey Island 日本語化 DLL（winmm.dll の代理）
+/* Escape from Monkey Island 日本語化 DLL（dinput.dll の代理）
  *  ゲームのファイルは書き換えない。DLL を消せば英語に戻る。
  */
 #include <windows.h>
@@ -140,6 +140,23 @@ int hook(int sig, void *fn, void **old)
     return r == MH_OK;
 }
 
+/* v1.0 の winmm.dll が残っていて読み込まれているか。残っていれば二重に差し替えず、中継だけをする */
+static int old_patch(void)
+{
+    HMODULE m = GetModuleHandleA("winmm.dll"); char p[MAX_PATH], *q; uint8_t *b = (uint8_t *)m; DWORD i, n; size_t k = strlen(g_exedir);
+    static const char key[] = "%sMI4_JP\\";
+    if (!m || !GetModuleFileNameA(m, p, MAX_PATH) || !(q = strrchr(p, '\\')) || (size_t)(q + 1 - p) != k || _strnicmp(p, g_exedir, k)) return 0;
+    n = ((IMAGE_NT_HEADERS *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew))->OptionalHeader.SizeOfImage;
+    for (i = 0; i + sizeof key <= n; ) {
+        MEMORY_BASIC_INFORMATION mi; DWORD e;
+        if (!VirtualQuery(b + i, &mi, sizeof mi)) break;
+        e = (DWORD)((uint8_t *)mi.BaseAddress + mi.RegionSize - b); if (e > n) e = n;
+        if (mi.State == MEM_COMMIT && !(mi.Protect & (PAGE_NOACCESS | PAGE_GUARD))) for (; i + sizeof key <= e; i++) if (b[i] == '%' && !memcmp(b + i, key, sizeof key)) return 1;
+        i = e;
+    }
+    return 0;
+}
+
 static void init(void)
 {
     char *p; HMODULE exe = GetModuleHandleA(0);
@@ -147,6 +164,7 @@ static void init(void)
     p = strrchr(g_exedir, '\\'); if (!p) return;
     if (_stricmp(p + 1, "Monkey4.exe")) return;
     p[1] = 0; sprintf(g_dir, "%sMI4_JP\\", g_exedir);
+    if (old_patch()) { glog("old patch"); return; }
     if (MH_Initialize() != MH_OK) return;
 #ifdef EMJP_TEST
     test_init();

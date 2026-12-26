@@ -1,0 +1,9 @@
+LIBRARY dinput
+EXPORTS
+    DirectInputCreateA=p_DirectInputCreateA @1
+    DirectInputCreateEx=p_DirectInputCreateEx @2
+    DirectInputCreateW=p_DirectInputCreateW @3
+    DllCanUnloadNow=p_DllCanUnloadNow @4
+    DllGetClassObject=p_DllGetClassObject @5
+    DllRegisterServer=p_DllRegisterServer @6
+    DllUnregisterServer=p_DllUnregisterServer @7

@@ -177,7 +177,7 @@ static LONG WINAPI veh(EXCEPTION_POINTERS *x)
     static int n; CONTEXT *c = x->ContextRecord; uint32_t *sp = (uint32_t *)c->Esp; int i, k = 0; char u[400];
     if (x->ExceptionRecord->ExceptionCode != 0xc0000005 || n++ > 3) return 0;
     for (i = 0; i < 400 && k < 300; i++) if (!IsBadReadPtr(sp + i, 4) && sp[i] > 0x401000 && sp[i] < 0x4ac000) k += sprintf(u + k, "%x ", sp[i]);
-    glog("AV eip %x addr %x eax %x ecx %x edx %x esi %x edi %x dll %p | %s", c->Eip, x->ExceptionRecord->ExceptionInformation[1], c->Eax, c->Ecx, c->Edx, c->Esi, c->Edi, GetModuleHandleA("winmm.dll"), u); return 0;
+    glog("AV eip %x addr %x eax %x ecx %x edx %x esi %x edi %x dll %p | %s", c->Eip, x->ExceptionRecord->ExceptionInformation[1], c->Eax, c->Ecx, c->Edx, c->Esi, c->Edi, GetModuleHandleA("dinput.dll"), u); return 0;
 }
 typedef HANDLE(__stdcall *CF_t)(LPCSTR, DWORD, DWORD, void *, DWORD, DWORD, HANDLE); static CF_t o_cf;
 static HANDLE __stdcall h_cf(LPCSTR n, DWORD a, DWORD s, void *sa, DWORD c, DWORD f, HANDLE t) { HANDLE r = o_cf(n, a, s, sa, c, f, t); test_rec(r == INVALID_HANDLE_VALUE ? "f" : "F", n); return r; }
